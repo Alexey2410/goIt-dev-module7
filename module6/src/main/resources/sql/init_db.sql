@@ -1,0 +1,32 @@
+create table worker (
+    ID BIGINT PRIMARY KEY,
+    NAME VARCHAR(1000) NOT NULL CHECK (LENGTH(NAME) >= 2),
+    BIRTHDAY DATE CHECK (BIRTHDAY > '1900-01-01'),
+    LEVEL VARCHAR(7) NOT NULL CHECK (LEVEL IN ('Trainee', 'Junior', 'Middle', 'Senior')),
+    SALARY NUMERIC CHECK (SALARY >= 100 AND SALARY <= 100000)
+);
+
+create table client (
+    ID BIGINT PRIMARY KEY,
+    NAME VARCHAR(1000) NOT NULL CHECK (LENGTH(NAME) >= 2)
+);
+
+create table project (
+    ID BIGINT PRIMARY KEY,
+    CLIENT_ID BIGINT,
+    START_DATE DATE,
+    FINISH_DATE DATE
+);
+
+create table project_worker (
+    PROJECT_ID BIGINT NOT NULL,
+    WORKER_ID BIGINT NOT NULL
+);
+
+ALTER TABLE project ADD CONSTRAINT client_id_fk FOREIGN KEY (CLIENT_ID) REFERENCES client(ID);
+
+ALTER TABLE project_worker ADD CONSTRAINT pk_project_worker PRIMARY KEY (PROJECT_ID, WORKER_ID);
+
+ALTER TABLE project_worker ADD CONSTRAINT fk_project_worker_project FOREIGN KEY (PROJECT_ID) REFERENCES project(ID);
+
+ALTER TABLE project_worker ADD CONSTRAINT fk_project_worker_worker FOREIGN KEY (WORKER_ID) REFERENCES worker(ID);
