@@ -33,4 +33,18 @@ public interface Constants {
 
     public static final String SQL_PROJECT_PRICE =
             "src/main/resources/sql/print_project_prices.sql";
+
+    public static final String SQL_WORKER_TEMPLATE = "INSERT INTO worker (ID, NAME, BIRTHDAY, LEVEL, SALARY)"
+            + " VALUES (?, ?, ?, ?, ?)";
+    public static final String SQL_CLIENT_TEMPLATE = "INSERT INTO client (ID, NAME) VALUES (?, ?)";
+    public static final String SQL_PROJECT_TEMPLATE = "INSERT INTO project (ID, CLIENT_ID, START_DATE, FINISH_DATE) "
+            + "VALUES (?, ?, ?, ?)";
+    public static final String SQL_PROJECT_WORKER_TEMPLATE =
+            "INSERT INTO project_worker (PROJECT_ID, WORKER_ID) VALUES (?, ?)";
+
+    public static final String CSV_WORKER_FILE = "src/main/resources/csv/worker.csv";
+    public static final String CSV_PROJECT_FILE = "src/main/resources/csv/project.csv";
+    public static final String CSV_CLIENT_FILE = "src/main/resources/csv/client.csv";
+    public static final String CSV_PROJECT_WORKER_FILE =
+            "src/main/resources/csv/project_worker.csv";
 }

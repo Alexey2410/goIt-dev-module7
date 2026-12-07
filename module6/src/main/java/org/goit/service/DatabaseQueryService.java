@@ -10,7 +10,6 @@ import org.goit.dto.MaxSalaryWorker;
 import org.goit.dto.ProjectPrice;
 import org.goit.dto.YoungestEldestWorker;
 import org.goit.reader.ScriptReader;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;

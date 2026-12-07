@@ -7,6 +7,7 @@ import org.goit.database.Database;
 import org.goit.reader.ScriptReader;
 import java.sql.SQLException;
 
+@Deprecated
 public class DatabasePopulateService {
 
     private static Logger logger = LogManager.getLogger(DatabasePopulateService.class);
